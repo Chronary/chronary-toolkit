@@ -2,7 +2,12 @@
 
 All notable changes to `@chronary/toolkit` will be documented in this file starting with the soft-launch release.
 
-## 1.8.2 — unreleased
+## 1.8.3 — unreleased
+
+- The README's Mastra quickstart passes `id`, `instructions` and `model` to `new Agent()`, which `@mastra/core` 1.x requires; the old snippet did not compile (#2011).
+- **The stdio server's instructions and prompt messages no longer name the tools to call (#2948).** The typical flow and the plan-limit step are described as actions ("create an agent, give it a calendar…", "check the org's billing status, request an upgrade…"), as the Claude connectors directory asks of tool descriptions. The four prompts (`schedule_event`, `find_meeting_time`, `daily_agenda`, `new_scheduling_proposal`) describe their steps the same way. Same wording as the hosted server.
+
+## 1.8.2 — 2026-11-27
 
 - **`create_calendar` and `update_calendar` take `prevent_overlaps` (#595).** With it on, the calendar refuses any event that would overlap an active event on it. A tool error now carries `code` and `conflicting_event_ids` when the API sent them, for example `{ "error": "conflict", "code": "event_conflict", "conflicting_event_ids": [...] }`. Needs `@chronary/sdk` 0.14.1.
 

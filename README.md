@@ -72,13 +72,20 @@ const response = await client.chat.completions.create({
 
 ```ts
 import { Agent } from '@mastra/core/agent';
+import { openai } from '@ai-sdk/openai';
 import { ChronaryToolkit } from '@chronary/toolkit/mastra';
 
 const tools = new ChronaryToolkit({
   apiKey: process.env.CHRONARY_API_KEY!,
 }).getTools();
 
-const agent = new Agent({ name: 'scheduler', tools });
+const agent = new Agent({
+  id: 'scheduler',
+  name: 'Scheduler',
+  instructions: 'You manage the user’s calendar: check availability and book meetings.',
+  model: openai('gpt-4o'),
+  tools,
+});
 ```
 
 ### MCP (Model Context Protocol)

@@ -178,7 +178,7 @@ export class ChronaryToolkit extends ListToolkit<McpToolDefinition> {
             role: 'user',
             content: {
               type: 'text',
-              text: `Create an event on calendar ${calendar_id} titled "${title}" from ${start_time} to ${end_time}. Call the create_event tool with those arguments (calendar_id, title, start_time, end_time). If the calendar ID is unknown, call list_calendars first. Report the created event ID when done.`,
+              text: `Create an event on calendar ${calendar_id} titled "${title}" from ${start_time} to ${end_time}. If the calendar ID is unknown, look up the agent's calendars first. Report the created event ID when done.`,
             },
           },
         ],
@@ -202,7 +202,7 @@ export class ChronaryToolkit extends ListToolkit<McpToolDefinition> {
             role: 'user',
             content: {
               type: 'text',
-              text: `Find a ${duration} slot that works for all of these agents: ${agent_ids}${window ? ` within ${window}` : ''}. Call the find_meeting_time tool (agents, duration, and start/end if a window is given). Present the top few candidate slots and ask which to book before calling create_event. (find_meeting_time requires a Developer or Pro plan.)`,
+              text: `Find a ${duration} slot that works for all of these agents: ${agent_ids}${window ? ` within ${window}` : ''}. Search their combined availability (within the window, if one is given), present the top few candidate slots, and ask which to book before creating the event. (Finding a time across agents requires a Developer or Pro plan.)`,
             },
           },
         ],
@@ -225,7 +225,7 @@ export class ChronaryToolkit extends ListToolkit<McpToolDefinition> {
             role: 'user',
             content: {
               type: 'text',
-              text: `Summarize agent ${agent_id}'s schedule${date ? ` for ${date}` : ' for today'}. Use list_calendars to find the agent's calendar(s), then get_calendar_context for the current/next/upcoming events and status. Present a concise agenda.`,
+              text: `Summarize agent ${agent_id}'s schedule${date ? ` for ${date}` : ' for today'}. Look up the agent's calendar(s) and their current, next and upcoming events and status, then present a concise agenda.`,
             },
           },
         ],
@@ -249,7 +249,7 @@ export class ChronaryToolkit extends ListToolkit<McpToolDefinition> {
             role: 'user',
             content: {
               type: 'text',
-              text: `Create a scheduling proposal "${title}" organized by ${organizer_agent_id} for participants ${participant_agent_ids}. First use get_availability / find_meeting_time to pick 2-3 candidate slots, then call create_proposal with those slots. Report the proposal ID. (Scheduling proposals require a Developer or Pro plan and an Organization key.)`,
+              text: `Create a scheduling proposal "${title}" organized by ${organizer_agent_id} for participants ${participant_agent_ids}. First check the participants' availability to pick 2-3 candidate slots, then create the proposal with those slots. Report the proposal ID. (Scheduling proposals require a Developer or Pro plan and an Organization key.)`,
             },
           },
         ],

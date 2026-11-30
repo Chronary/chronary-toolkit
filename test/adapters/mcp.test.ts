@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { ChronaryToolkit } from '../../src/adapters/mcp';
+import { TOOL_NAMES } from '../../src/types';
 
 vi.mock('@chronary/sdk', () => ({
   Chronary: class { constructor(_config?: unknown) {} },
@@ -116,6 +117,20 @@ describe('MCP adapter', () => {
     expect(result.messages[0].role).toBe('user');
     expect(result.messages[0].content.text).toContain('cal_1');
     expect(result.messages[0].content.text).toContain('Sync');
+  });
+
+  // Claude connectors directory (#2948): prompt messages describe steps without naming tools.
+  it('no prompt message names a tool', () => {
+    const toolkit = new ChronaryToolkit(config);
+    const registerPrompt = vi.fn();
+    toolkit.registerPrompts({ registerTool: vi.fn(), registerPrompt });
+    const args = { calendar_id: 'cal_1', title: 'Sync', start_time: 'S', end_time: 'E', agent_ids: 'agt_1', duration: '30m', window: 'W', agent_id: 'agt_1', date: 'D', organizer_agent_id: 'agt_1', participant_agent_ids: 'agt_2' };
+    const offenders: string[] = [];
+    for (const [name, , handler] of registerPrompt.mock.calls) {
+      const text = handler(args).messages[0].content.text as string;
+      for (const tool of TOOL_NAMES) if (new RegExp(`\b${tool}\b`).test(text)) offenders.push(`${name} -> ${tool}`);
+    }
+    expect(offenders).toEqual([]);
   });
 
   it('registerResources registers the chronary://about resource', () => {
