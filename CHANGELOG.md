@@ -2,7 +2,11 @@
 
 All notable changes to `@chronary/toolkit` will be documented in this file starting with the soft-launch release.
 
-## 1.8.3 — unreleased
+## 1.8.4 — unreleased
+
+- **`openWorldHint` is `true` on every tool whose effect leaves the organization (#3062).** OpenAI's guidelines (6.3) mark a tool open-world when it reaches "arbitrary destinations", and its tool scan flagged tools that fire webhooks while marked closed-world. Now `true` also on the tools that fire webhooks to the URLs an organization registered (`create_event`, `update_event`, `cancel_event`, `confirm_event`, `release_event`, `create_agent`, `update_agent`, `create_proposal`, `respond_to_proposal`, `resolve_proposal`, `cancel_proposal`), on `resume_ical_subscription` (returns an outside feed to polling), on `create_booking_page` (publishes a public page) and on `delete_calendar` (removes the calendar's published copies from a connected human's calendar). Hints only: no tool behaves differently. Same values as the hosted server.
+
+## 1.8.3 — 2026-11-27
 
 - The README's Mastra quickstart passes `id`, `instructions` and `model` to `new Agent()`, which `@mastra/core` 1.x requires; the old snippet did not compile (#2011).
 - **The stdio server's instructions and prompt messages no longer name the tools to call (#2948).** The typical flow and the plan-limit step are described as actions ("create an agent, give it a calendar…", "check the org's billing status, request an upgrade…"), as the Claude connectors directory asks of tool descriptions. The four prompts (`schedule_event`, `find_meeting_time`, `daily_agenda`, `new_scheduling_proposal`) describe their steps the same way. Same wording as the hosted server.

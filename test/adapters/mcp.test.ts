@@ -63,7 +63,7 @@ describe('MCP adapter', () => {
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: true,
-      openWorldHint: false,
+      openWorldHint: true,
     });
   });
 
